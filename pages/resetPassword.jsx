@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
     } catch (err) {
       logger.error("Error al restablecer la contraseña:", err);
       Notification.error(err.response?.data?.message || "No se pudo restablecer la contraseña");
-      if (err.response?.status === 400) setTokenValid(false);
+      if (err.response?.data?.code === "INVALID_TOKEN") setTokenValid(false);
       setIsLoading(false);
     }
   };
