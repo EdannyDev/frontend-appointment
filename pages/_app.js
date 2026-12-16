@@ -39,13 +39,10 @@ function LayoutResolver({ Component, pageProps }) {
     return <Loader />;
   }
 
-  const isAdminAllowed =
-    user?.role === "ADMIN" &&
-    ADMIN_ROUTES.some((route) => pathname.startsWith(route));
+  const matches = (route) => pathname === route || pathname.startsWith(route + "/");
 
-  const isClientAllowed =
-    user?.role === "CLIENT" &&
-    CLIENT_ROUTES.some((route) => pathname.startsWith(route));
+  const isAdminAllowed = user?.role === "ADMIN" && ADMIN_ROUTES.some(matches);
+  const isClientAllowed = user?.role === "CLIENT" && CLIENT_ROUTES.some(matches);
 
   if (!isAdminAllowed && !isClientAllowed) {
     const redirect = ROLE_HOME[user?.role] || "/login";

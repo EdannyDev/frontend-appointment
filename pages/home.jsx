@@ -10,7 +10,8 @@ import {
   formatAppointmentStart,
   formatAppointmentDateTime,
   formatTodayHeader,
-  formatTime12h
+  formatTime12h,
+  toLocalDate
 } from "@/utils/time";
 import {
   Container,
@@ -317,7 +318,7 @@ export default function HomePage() {
             </Select>
             <Input
               type="date"
-              min={new Date().toISOString().split("T")[0]}
+              min={toLocalDate()}
               value={form.date}
               onChange={handleDateChange}
             />

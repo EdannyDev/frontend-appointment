@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
+import { toLocalDate } from "@/utils/time";
 import api from "@/lib/axiosInstance";
 import { logger } from "@/utils/logger";
 import { Notification } from "@/components/notification";
 
 const SLOTS_REFRESH_MS = 60000;
-const todayStr = () => new Date().toISOString().split("T")[0];
+const todayStr = () => toLocalDate();
 
 // Hook para obtener los horarios disponibles de un servicio en una fecha específica
 export const useAvailableSlots = ({ serviceId, date, enabled = true }) => {

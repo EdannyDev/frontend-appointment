@@ -19,6 +19,7 @@ import {
   ButtonManage
 } from "@/styles/calendar.styles";
 import api from "@/lib/axiosInstance";
+import { toLocalDate } from "@/utils/time";
 import listPlugin from "@fullcalendar/list";
 import daygridPlugin from "@fullcalendar/daygrid";
 import timegridPlugin from "@fullcalendar/timegrid";
@@ -68,7 +69,7 @@ export default function Calendar() {
     const { event } = info;
     try {
       const res = await api.put(`/appointments/${event.id}/reschedule`, {
-        date: event.start.toISOString().split("T")[0],
+        date: toLocalDate(event.start),
         start_time: event.start.toTimeString().split(" ")[0].substring(0, 5),
       });
 

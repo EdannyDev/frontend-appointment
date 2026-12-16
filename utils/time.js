@@ -60,3 +60,6 @@ export const formatTodayHeader = () =>
   new Date().toLocaleDateString("es-MX", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
 });
+
+// YYYY-MM-DD en la hora local del navegador
+export const toLocalDate = (date = new Date()) => date.toLocaleDateString("en-CA");

@@ -29,8 +29,8 @@ import {
   faCloudSun,
   faMoon
 } from "@fortawesome/free-solid-svg-icons";
-import { formatTime12h } from "@/utils/time";
 import { Notification } from "@/components/notification";
+import { formatTime12h, toLocalDate } from "@/utils/time";
 import { useAvailableSlots } from "@/hooks/useAvailableSlots";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -140,7 +140,7 @@ export default function RescheduleModal({ visible, appointment, onClose, onSucce
 
           <Input
             type="date"
-            min={new Date().toISOString().split("T")[0]}
+            min={toLocalDate()}
             value={form.date}
             onChange={handleDateChange}
           />

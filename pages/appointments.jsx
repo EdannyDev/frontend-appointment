@@ -24,8 +24,8 @@ import {
 import Modal from "@/components/modal";
 import Pagination from "@/components/pagination";
 import { Notification } from "@/components/notification";
-import { formatDateShort, formatTime12h } from "@/utils/time";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { formatDateShort, formatTime12h, toLocalDate } from "@/utils/time";
 import { faUser, faBriefcase, faClock, faCalendar, faSliders, faSearch } from "@fortawesome/free-solid-svg-icons";
 
 const ALLOWED_TRANSITIONS = {
@@ -44,7 +44,7 @@ const getDateRange = (filter) => {
   const today = new Date();
 
   if (filter === "TODAY") {
-    const iso = today.toISOString().slice(0, 10);
+    const iso = toLocalDate(today);
     return { start: iso, end: iso };
   }
 
@@ -54,10 +54,7 @@ const getDateRange = (filter) => {
     start.setDate(today.getDate() - day + 1);
     const end = new Date(start);
     end.setDate(start.getDate() + 6);
-    return {
-      start: start.toISOString().slice(0, 10),
-      end: end.toISOString().slice(0, 10),
-    };
+    return { start: toLocalDate(start), end: toLocalDate(end) };
   }
 
   return { start: null, end: null };
