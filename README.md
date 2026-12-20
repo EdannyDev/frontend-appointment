@@ -4,7 +4,7 @@ A responsive, role-aware scheduling interface built with **Next.js**, designed t
 
 ## 📌 Overview
 
-Lockstep Frontend is a Next.js application that provides an interactive scheduling interface with real-time availability visualization.
+Lockstep Frontend is a Next.js application that provides an interactive scheduling interface with live availability (slots refresh every minute when viewing today).
 
 It integrates a dynamic calendar system and enforces role-based UI control, communicating with the backend exclusively through a REST API secured with HttpOnly cookies. Built as a portfolio project to demonstrate end-to-end ownership of a real scheduling flow: role-based UI, a fully responsive layout, and a clean, single-token theming system rather than scattered ad-hoc styles.
 
@@ -35,7 +35,7 @@ It integrates a dynamic calendar system and enforces role-based UI control, comm
 - Reusable, composable components (`modal`, `modalReschedule`, `notification`, `pagination`, `loader`)
 - Centralized Axios instance (`lib/axiosInstance.js`) for API communication
 - Request-level resilience via `lib/withRetry.js`, which retries transient failures (e.g. backend cold starts, unstable connections) with a fixed delay, skipping retries on any 4xx response since those already reflect a valid decision from the backend
-- Route config centralized in `config/appRoutes.js`, auth state in `context/authContext.jsx`
+- Route config centralized in `config/appRoutes.js`, auth state in `context/authContext.js`
 - FullCalendar integration with dynamic view switching
 - Role-based route protection with a global 401 interceptor
 - One dedicated style file per page/component (`*.styles.js`) built on Emotion, plus a shared CSS custom property system (`globals.css`) for consistent theming
@@ -45,9 +45,9 @@ The application emphasizes clarity, responsiveness and scheduling usability.
 ## 🔐 Authentication Handling
 
 - Secure session handling via HttpOnly cookies (managed by backend)
-- Cookies configured as `SameSite=None; Secure` to support cross-site auth, since the frontend (Vercel) and backend (Render) are served from different domains in production
+- API calls are proxied through Vercel, so the session cookie is first-party
 - Role-based rendering (Admin / Client)
-- Protected routes with automatic redirection for unauthorized users
+- Protected routes with automatic redirection for unauthorized users; route guards are UI-only, authorization is enforced by the API
 - Global 401 interceptor for expired/invalid sessions
 
 ## 🛠 Tech Stack
@@ -88,7 +88,8 @@ cp .env.example .env.local
 
 | Variable               | Description                              | Example                     |
 |-------------------------|-------------------------------------------|------------------------------|
-| `NEXT_PUBLIC_API_URL`  | Base URL of the backend REST API          | `http://localhost:5000/api/v2`|
+| `NEXT_PUBLIC_API_URL`  | Base URL of the backend REST API         | `http://localhost:5000` |
+| `API_PROXY_TARGET`     | Backend origin used by the Vercel rewrite (production only) | `https://your-backend.com` |
 
 ### Running the App
 
@@ -113,7 +114,7 @@ The interface is fully responsive from a 768px breakpoint down to mobile, coveri
 
 ## 🌐 Live Demo
 
-Deployed on [Vercel](https://vercel.com), consuming the backend API deployed on [Render](https://render.com):
+Deployed on [Vercel](https://vercel.com), consuming the backend API deployed on [Render](https://render.com) through a Vercel rewrite:
 
 **[lockstep-edannydev.vercel.app](https://lockstep-edannydev.vercel.app)**
 
